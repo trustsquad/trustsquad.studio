@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Trust Squad Studio</title>
+  <rect width="64" height="64" rx="14" fill="#101014"/>
+  <path d="M32 5 56 19v26L32 59 8 45V19Z" stroke="#fafafa" stroke-width="2"/>
+  <path d="M16 19h32l-5 7H35v23l-7-4V26h-7Z" fill="#fafafa"/>
+  <path d="m21 32-6 4 9 6m19-10 6 4-9 6" stroke="#fafafa" stroke-width="3" stroke-linecap="square" stroke-linejoin="bevel"/>
+</svg>

@@ -1,0 +1,57 @@
+@font-face { font-family: Display; src: url(fonts/barlow-condensed-latin-900-italic.woff2); font-style: italic; font-weight: 900; }
+@font-face { font-family: Space; src: url(fonts/space-grotesk-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: Plex; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2); }
+* { box-sizing: border-box }
+:root { color-scheme: dark; --line: #303037; --mono: Plex, monospace }
+body { margin: 0; background: #09090e; color: #faf8fc; font: bold 16px Space, sans-serif }
+.wrap { width: min(88%, 1200px); margin: auto }
+.bar, button, h2 { display: flex; align-items: center; gap: 10px }
+header img, h2 { margin: 0 auto 0 0 }
+button { background: none; color: inherit; border: 0; padding: 0; justify-content: center; cursor: pointer; font: inherit }
+button:focus-visible, a:focus-visible { outline: 3px solid #f5f5f5; outline-offset: 3px }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2 }
+header { background: rgb(10 9 16 / 94%); border-bottom: 1px solid var(--line) }
+header .bar { height: 64px }
+header button { font: 13px var(--mono); height: 38px; padding: 0 15px; border: 1px solid #414149; border-radius: 5px }
+header button svg { width: 17px }
+header button:hover, .tools button:hover { background: #222 }
+#motion { width: 38px; padding: 0 }
+#motion svg { stroke-width: 3 }
+
+#landscape { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+.hero { height: clamp(270px, 40svh, 510px); text-align: center; padding-top: clamp(24px, 4svh, 56px) }
+h1 { margin: 0; text-transform: uppercase; font: italic 900 min(10vw, 9svh, 110px)/1 Display, Impact, sans-serif; letter-spacing: -.02em }
+.hero p { margin: 12px 0 0; font: clamp(12px, 1vw, 16px) var(--mono); color: #bcbac4 }
+.tools { margin: 0 0 20px; gap: 4px }
+h2 { font-size: 26px; letter-spacing: -.04em }
+h2 svg { color: #f5f5f5; width: 24px; height: 24px; stroke-width: 2.5 }
+small, .number { font: 12px var(--mono); letter-spacing: .06em }
+small { color: #bcbac4; font-size: 14px }
+small::before { content: '[' }
+small::after { content: ']' }
+.tools button { width: 38px; height: 38px; color: #aaa9b6; border-radius: 4px }
+.tools button:hover { color: white }
+.tools button[aria-pressed=true] { color: #f5f5f5; background: #ffffff20 }
+#grid svg { fill: currentColor; stroke: none }
+#catalog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; padding-bottom: 60px }
+.card { min-width: 0; background: rgb(17 17 17 / 88%); border: 1px solid var(--line); border-radius: 8px; text-align: center; padding: 0 8px 8px }
+.card:focus-within, .card:hover { border-color: #858589 }
+.card a { display: flex; align-items: center; gap: 12px; padding: 10px 6px; color: #d3cfdb; text-decoration: none; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em }
+.number, .card a:hover { color: #f5f5f5 }
+.arrow { margin-left: auto; font-size: 17px }
+iframe { display: block; border: 0; border-radius: 12px; width: 100%; height: 352px }
+#catalog.list { grid-template-columns: 1fr; gap: 10px }
+.list iframe { height: 152px }
+@media(max-width: 950px) {
+  #catalog { gap: 16px }
+}
+@media(max-width: 650px) {
+  .wrap { width: 91% }
+  header .bar { height: 62px; gap: 7px }
+  header img { width: 26px; height: 26px }
+  header button { font-size: 12px; padding: 0 9px; gap: 5px }
+  .tools { margin-bottom: 14px }
+  h2 { font-size: 22px }
+  #catalog { grid-template-columns: 1fr }
+}
+@media(max-width: 370px) { #shuffle svg { display: none } }

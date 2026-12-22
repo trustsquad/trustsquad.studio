@@ -1,0 +1,62 @@
+name: Add Spotify playlist
+on:
+  workflow_dispatch:
+    inputs:
+      playlist_url:
+        description: Public Spotify playlist link (https://open.spotify.com/playlist/...)
+        required: true
+        type: string
+      genre:
+        description: Genre label shown above the player
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: add-spotify-playlist
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Validate playlist and update catalog
+        env:
+          PLAYLIST_URL: ${{ inputs.playlist_url }}
+          GENRE: ${{ inputs.genre }}
+        run: python3 .github/add_playlist.py
+
+      - name: Save catalog to main
+        run: |
+          if ! git diff --quiet -- playlists.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add Spotify playlist" -- playlists.json
+            git push origin HEAD:main
+          fi
+
+      # GITHUB_TOKEN pushes don't automatically trigger branch-based Pages builds.
+      - name: Rebuild GitHub Pages and verify deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
+          gh api --method POST "$endpoint" --silent
+          for attempt in {1..60}; do
+            sleep 10
+            build=$(gh api "$endpoint/latest" --jq '.commit + " " + .status')
+            case "$build" in
+              "$commit built") echo "Published https://www.trustsquad.studio/"; exit 0 ;;
+              "$commit errored") echo "::error::GitHub Pages build failed"; exit 1 ;;
+            esac
+          done
+          echo "::error::Could not confirm Pages deployment for $commit"
+          exit 1
